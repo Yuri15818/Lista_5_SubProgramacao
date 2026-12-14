@@ -1,52 +1,44 @@
 #include <stdio.h>
 /*
-Autor: Yuri 
-Este programa recebe um número inteiro e informe se ele é ou não
-palíndromo.
+Autor: Yuri
+esse programa que recebe dois valores inteiros x e y, obrigatoriamente
+positivos, e mostre o resultado x elevado a y sem utilizar função interna da linguagem, isto é, a
+ potência deve ser calculada através de multiplicações.
 */
-int entrada(){
-  int num;
 
-  printf("Informe um número inteiro: ");
-  scanf("%d", &num);
+void entrada(int *x, int *y){
+    do {
+        printf("Informe um valor positivo para x: ");
+        scanf("%d", x);
+    } while (*x <= 0);
 
-  return num;
-}
-int ehPalindromo(int num){
-    int original, invertido = 0;
-    
-    if(num<0){
-        num = -num;
-        
-    }
-    original = num;
-    while (num>0){
-        invertido = invertido * 10 + num % 10;
-        num /= 10;
-    }
-
-    return original == invertido;
+    do {
+        printf("Informe um valor positivo para y: ");
+        scanf("%d", y);
+    } while (*y <= 0);
 }
 
-void resultado(int num, int palindromo){
-    
-    if (palindromo){
-        printf("%d é palindromo!", num);
+int potencia(int x, int y){
+    int i, total = 1;
+
+    for (i = 1; i <= y; i++){
+        total = total * x;
     }
-    else{
-        printf("%d não é palindromo", num);
-    }
+
+    return total;
 }
 
+void resultado(int x, int y, int total){
+    printf("\nO valor de %d elevado a %d é igual a %d\n", x, y, total);
+}
 
 int main()
 {
-    int num, palindromo;
+    int x, y, total;
 
-    num = entrada();
-    palindromo = ehPalindromo(num);
-    resultado (num, palindromo);
+    entrada(&x, &y);
+    total = potencia(x, y);
+    resultado(x, y, total);
 
     return 0;
 }
-
