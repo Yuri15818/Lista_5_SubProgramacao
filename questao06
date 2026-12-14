@@ -1,0 +1,73 @@
+#include <stdio.h>
+/*
+Autor: Yuri
+Este programa recebe dois números inteiros obrigatoriamente positivos
+e mostra o MDC (máximo divisor comum) e o MMC (mínimo múltiplo comum)
+desses números.
+*/
+
+int entrada()
+{
+    int n;
+
+    do
+    {
+        printf("Informe um número inteiro positivo: ");
+        scanf("%i", &n);
+
+        if (n <= 0)
+        {
+            printf("\nInforme um número POSITIVO!\n");
+        }
+    } while (n <= 0);
+
+    return n;
+}
+
+
+int mdc(int x, int y)
+{
+    int resto;
+
+    while (y != 0)
+    {
+        resto = x % y;
+        x = y;
+        y = resto;
+    }
+
+    return x;
+}
+
+
+int mmc(int x, int y, int valorMdc)
+{
+    return (x / valorMdc) * y;
+}
+
+void processaEntrada(int *x, int *y, int *valorMdc, int *valorMmc)
+{
+
+    *x = entrada();
+    *y = entrada();
+
+
+    *valorMdc = mdc(*x, *y);
+    *valorMmc = mmc(*x, *y, *valorMdc);
+}
+
+void resultado(int x, int y, int valorMdc, int valorMmc)
+{
+    printf("\nMDC(%i, %i) = %i\n", x, y, valorMdc);
+    printf("MMC(%i, %i) = %i\n", x, y, valorMmc);
+}
+
+int main()
+{
+    int x, y, d, m;
+
+    processaEntrada(&x, &y, &d, &m);
+    resultado(x, y, d, m);
+
+    return 0;
+}
