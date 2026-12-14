@@ -1,0 +1,91 @@
+#include <stdio.h>
+/*
+Autor: Yuri
+Este programa recebe dois números inteiros obrigatoriamente positivos, x e y.
+Caso x seja maior ou igual a y, calcula e mostra a divisão inteira x÷y sem
+utilizar operadores de divisão. Caso x seja menor que y, calcula e mostra a
+multiplicação x * y sem utilizar o operador de multiplicação.
+*/
+
+int entrada()
+{
+    int n;
+
+    do
+    {
+        printf("Informe um número inteiro positivo: ");
+        scanf("%i", &n);
+
+        if (n <= 0)
+        {
+            printf("\nInforme um número POSITIVO!\n");
+        }
+    } while (n <= 0);
+
+    return n;
+}
+
+// divisão inteira por subtrações sucessivas
+int divisaoInteira(int x, int y)
+{
+    int quociente = 0;
+
+    while (x >= y)
+    {
+        x = x - y;
+        quociente++;
+    }
+
+    return quociente;
+}
+
+// multiplicação por somas sucessivas
+int multiplicacao(int x, int y)
+{
+    int produto = 0;
+    int i;
+
+    for (i = 0; i < y; i++)
+    {
+        produto = produto + x;
+    }
+
+    return produto;
+}
+
+int processaEntrada(int *x, int *y)
+{
+    // entrada de dados
+    *x = entrada();
+    *y = entrada();
+
+    // computação
+    if (*x >= *y)
+    {
+        return divisaoInteira(*x, *y);
+    }
+
+    return multiplicacao(*x, *y);
+}
+
+void resultado(int x, int y, int r)
+{
+    if (x >= y)
+    {
+        printf("\nA divisão inteira de %i por %i é: %i\n", x, y, r);
+    }
+    else
+    {
+        printf("\nA multiplicação de %i por %i é: %i\n", x, y, r);
+    }
+}
+
+int main()
+{
+    int x, y, r;
+
+    r = processaEntrada(&x, &y);
+    resultado(x, y, r);
+
+    return 0;
+}
